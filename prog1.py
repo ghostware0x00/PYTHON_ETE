@@ -338,14 +338,21 @@ def render_dashboard(data: pd.DataFrame, missing_before: pd.Series) -> None:
             axis.text(0.5, 0.5, "No students match these filters", ha="center")
             axis.set_axis_off()
         else:
-            axis.pie(
+            wedges, _, _ = axis.pie(
                 category_counts,
-                labels=category_counts.index,
                 autopct="%1.1f%%",
                 startangle=90,
                 colors=["#2F8F73", "#D99A36", "#C65B57"],
             )
             axis.axis("equal")
+            figure.subplots_adjust(bottom=0.3)
+            axis.legend(
+                wedges,
+                category_counts.index,
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.05),
+                frameon=False,
+            )
         st.pyplot(figure, width="stretch")
         plt.close(figure)
 
