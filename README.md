@@ -2,5 +2,5 @@
 
 # STREAMLIT LINK
 
-![link](https://pythonete-a4uysw3hocttbsqwpetkwv.streamlit.app/)
+[link](https://pythonete-a4uysw3hocttbsqwpetkwv.streamlit.app/)
 
